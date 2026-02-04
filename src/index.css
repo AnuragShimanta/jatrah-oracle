@@ -67,6 +67,31 @@
 }
 
 @layer utilities {
+  /* Custom Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 51, 51, 0.05);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #FF3333;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF5555;
+    box-shadow: 0 0 10px #FF3333;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-color: #FF3333 rgba(255, 51, 51, 0.05);
+    scrollbar-width: thin;
+  }
+
   /* Animations */
   @keyframes breathe {
     0%, 100% {
@@ -483,5 +508,125 @@
     background: radial-gradient(circle at 80% 10%, rgba(255, 255, 150, 0.4) 0%, transparent 40%);
     opacity: 0;
     animation: thunder-flash 6s ease-in-out infinite;
+  }
+
+  /* Demonic Sandglass Loading Animation */
+  @keyframes sand-fall {
+    0% {
+      height: 100%;
+      opacity: 1;
+    }
+    100% {
+      height: 0%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sand-flip {
+    0%, 100% {
+      transform: rotateZ(0deg);
+    }
+    50% {
+      transform: rotateZ(180deg);
+    }
+  }
+
+  @keyframes sand-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px #FF3333, inset 0 0 15px rgba(255, 51, 51, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px #FF3333, 0 0 60px rgba(255, 51, 51, 0.5), inset 0 0 20px rgba(255, 51, 51, 0.5);
+    }
+  }
+
+  .loading-sandglass {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+  }
+
+  .sandglass-container {
+    position: relative;
+    width: 80px;
+    height: 160px;
+    animation: sand-flip 4s ease-in-out infinite, sand-glow 2s ease-in-out infinite;
+  }
+
+  .sandglass-top {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 50px;
+    height: 50px;
+    border: 3px solid #FF3333;
+    border-bottom: none;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+    box-shadow: 0 0 10px #FF3333;
+  }
+
+  .sandglass-middle {
+    position: absolute;
+    top: 48px;
+    left: 35px;
+    width: 10px;
+    height: 64px;
+    border-left: 2px solid #FF3333;
+    border-right: 2px solid #FF3333;
+    box-shadow: inset 0 0 5px rgba(255, 51, 51, 0.3);
+  }
+
+  .sandglass-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    width: 50px;
+    height: 50px;
+    border: 3px solid #FF3333;
+    border-top: none;
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    box-shadow: 0 0 10px #FF3333;
+  }
+
+  .sand-stream {
+    position: absolute;
+    left: 39px;
+    top: 55px;
+    width: 2px;
+    height: 50px;
+    background: linear-gradient(180deg, #FF3333 0%, #FF6666 50%, transparent 100%);
+    opacity: 0.7;
+    box-shadow: 0 0 6px #FF3333;
+  }
+
+  .sand-falling {
+    position: absolute;
+    bottom: 10px;
+    left: 18px;
+    width: 44px;
+    height: 35px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 51, 51, 0.6) 50%, #FF3333 100%);
+    border-radius: 0 0 30px 30px;
+    animation: sand-fall 4s ease-in-out infinite;
+    box-shadow: inset 0 0 8px rgba(255, 51, 51, 0.4);
+  }
+
+  .sandglass-label {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 150px;
+  }
+
+  .sandglass-label-text {
+    font-size: 12px;
+    color: #FF3333;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: pulse-slow 2s ease-in-out infinite;
+    text-shadow: 0 0 10px #FF3333;
   }
 }

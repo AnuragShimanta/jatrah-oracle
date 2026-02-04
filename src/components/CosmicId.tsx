@@ -3,6 +3,7 @@ import { calculateLifePathNumber } from '../utils/numerology';
 import { getAstrologyReading } from '../utils/gemini';
 import { DemonicAudio } from '../utils/audio';
 import { useHoverSound } from '../hooks/useHoverSound';
+import { SandglassLoader } from './SandglassLoader';
 
 interface FormDataType {
   name: string;
@@ -211,20 +212,23 @@ export default function CosmicId() {
         </div>
       </div>
 
-      {/* Analyze Button */}
-      <button
-        onClick={handleAnalyzeSoul}
-        onMouseEnter={handleMouseEnter}
-        disabled={loading}
-        className="w-full py-6 bg-[#FF3333] text-black font-bold text-lg tracking-widest hover:bg-[#FF5555] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed glow-button uppercase hover-sound"
-        aria-busy={loading}
-      >
-        {loading ? '⊗ SUMMON THE ABYSS ⊗' : '⊗ PIERCE THE VEIL ⊗'}
-      </button>
+      {/* Analyze Button or Loading State */}
+      {!loading ? (
+        <button
+          onClick={handleAnalyzeSoul}
+          onMouseEnter={handleMouseEnter}
+          className="w-full py-6 bg-[#FF3333] text-black font-bold text-lg tracking-widest hover:bg-[#FF5555] transition-all duration-300 glow-button uppercase hover-sound"
+          aria-busy={loading}
+        >
+          ⊗ PIERCE THE VEIL ⊗
+        </button>
+      ) : (
+        <SandglassLoader />
+      )}
 
       {/* Reading Result */}
       {reading && (
-        <div className="border-2 border-[#FF3333] p-6 md:p-8 bg-gradient-to-br from-[#FF3333]/10 to-[#FF3333]/5 relative animate-fade-in">
+        <div className="border-2 border-[#FF3333] p-6 md:p-8 bg-gradient-to-br from-[#FF3333]/10 to-[#FF3333]/5 relative animate-fade-in flex flex-col">
           {simulationMode && (
             <div className="absolute top-4 right-4 text-xs text-[#FF3333] border border-[#FF3333] px-3 py-1 bg-[#FF3333]/5">
               ◇ SIMULATION MODE
@@ -234,8 +238,10 @@ export default function CosmicId() {
             <span className="text-[#FF3333] mr-3">⊗</span>
             THY DAMNATION SPEAKS
           </h2>
-          <div className="text-white/90 leading-relaxed whitespace-pre-wrap text-sm md:text-base">
-            {reading}
+          <div className="max-h-96 overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-[#FF3333] scrollbar-track-[#FF3333]/10">
+            <div className="text-[#FF3333] leading-relaxed whitespace-pre-wrap text-sm md:text-base font-mono">
+              {reading}
+            </div>
           </div>
         </div>
       )}
