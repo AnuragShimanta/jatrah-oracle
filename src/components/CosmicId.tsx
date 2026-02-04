@@ -3,6 +3,7 @@ import { calculateLifePathNumber } from '../utils/numerology';
 import { getAstrologyReading } from '../utils/gemini';
 import { DemonicAudio } from '../utils/audio';
 import { useHoverSound } from '../hooks/useHoverSound';
+import { useUser } from '../context/UserContext';
 import { SandglassLoader } from './SandglassLoader';
 
 interface FormDataType {
@@ -19,11 +20,12 @@ interface ValidationError {
 
 export default function CosmicId() {
   const { handleMouseEnter } = useHoverSound();
+  const { userData } = useUser();
   const [formData, setFormData] = useState<FormDataType>({
-    name: '',
-    birthDate: '',
-    birthTime: '',
-    birthCity: '',
+    name: userData?.name || '',
+    birthDate: userData?.dateOfBirth || '',
+    birthTime: userData?.timeOfBirth || '',
+    birthCity: userData?.placeOfBirth || '',
   });
   const [lifePathNumber, setLifePathNumber] = useState<number | null>(null);
   const [reading, setReading] = useState('');
@@ -31,6 +33,18 @@ export default function CosmicId() {
   const [simulationMode, setSimulationMode] = useState(false);
   const [error, setError] = useState('');
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
+
+  // Populate form from user context on mount or when userData changes
+  useEffect(() => {
+    if (userData) {
+      setFormData({
+        name: userData.name,
+        birthDate: userData.dateOfBirth,
+        birthTime: userData.timeOfBirth || '',
+        birthCity: userData.placeOfBirth || '',
+      });
+    }
+  }, [userData]);
 
   useEffect(() => {
     if (formData.birthDate) {

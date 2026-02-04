@@ -3,7 +3,10 @@
     "allow": [
       "Bash(npm run build:*)",
       "Bash(node scripts/download-cards.js:*)",
-      "Bash(npm run dev:*)"
+      "Bash(npm run dev:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nComplete: Audio loading fixed with click-to-enter screen + Metal Mania font for results\n\nMajor fixes and improvements:\n- Fixed browser autoplay policy by adding \"ENTER THE ORACLE\" click-to-enter screen\n- MP3 audio now loads and plays immediately after user clicks\n- Both synth and MP3 audio play together seamlessly\n- Added Metal Mania font for Cosmic ID and Tarot reading results\n- Removed all debug console logging\n- Fixed mobile card image visibility with responsive classes\n- Tab icons now visible on all devices\n- Complete Jatrah branding \\(removed all Bolt references\\)\n- Custom mystical logo added\n- LoadingScreen with 3-stage loading animation\n- Proper async audio handling with promise-based play\\(\\)\n- Music toggle button manages playback without re-initializing\n\nFiles created:\n- LoadingScreen.tsx \\(3-stage loading with audio buffering\\)\n- jatrah-logo.svg \\(custom mystical logo\\)\n- Documentation files \\(FIXES_COMPLETE, FONTS_ADDED, etc.\\)\n\nFiles modified:\n- Fixed ExternalAudioPlayer.play\\(\\) to return proper promise\n- Fixed MusicToggle to only manage state \\(no initialization\\)\n- ArcaneAmbience added debug logging\n- Updated all components for proper audio flow\n\nCo-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }

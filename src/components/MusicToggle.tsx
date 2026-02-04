@@ -10,8 +10,26 @@ import { EXTERNAL_AUDIO_URL, AUDIO_CONFIG } from '../config/audioConfig';
 export function MusicToggle() {
   const [isPlaying, setIsPlaying] = useState(true); // Default: ON
 
-  // NO INITIALIZATION HERE - LoadingScreen handles it
-  // This component just manages the toggle state
+  // Initialize and start music on mount
+  useEffect(() => {
+    const initializeMusic = async () => {
+      // Initialize synth music
+      await ArcaneAmbience.init();
+      if (AUDIO_CONFIG.autoplay) {
+        await ArcaneAmbience.playBackgroundMusic();
+      }
+
+      // Initialize external audio player
+      ExternalAudioPlayer.init();
+      if (EXTERNAL_AUDIO_URL && AUDIO_CONFIG.autoplay) {
+        ExternalAudioPlayer.setSource(EXTERNAL_AUDIO_URL);
+        ExternalAudioPlayer.setVolume(AUDIO_CONFIG.externalVolume);
+        ExternalAudioPlayer.play();
+      }
+    };
+
+    initializeMusic().catch(err => console.error('Failed to initialize music:', err));
+  }, []);
 
   const handleToggle = async () => {
     if (isPlaying) {
@@ -34,25 +52,28 @@ export function MusicToggle() {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-3 items-end">
-      {/* Music Toggle Button */}
-      <button
-        onClick={handleToggle}
-        className={`flex items-center gap-2 px-4 py-3 border-2 transition-all duration-300 hover-sound ${
-          isPlaying
-            ? 'border-[#FF3333] bg-[#FF3333]/10 glow-border'
-            : 'border-[#FF3333]/30 hover:border-[#FF3333]/60 hover:bg-[#FF3333]/5'
-        }`}
-        title={isPlaying ? 'Stop Background Music' : 'Start Background Music'}
-      >
-        {/* Speaker Icon */}
-        <span className="text-[#FF3333] text-lg">
-          {isPlaying ? '🔊' : '🔇'}
-        </span>
-        <span className="text-xs uppercase tracking-wider whitespace-nowrap">
-          {isPlaying ? 'Arcane Ambience' : 'Ambience Off'}
-        </span>
-      </button>
+    <div className="fixed bottom-8 right-8 z-50 flex flex-col gap-4 items-end">
+      {/* Music Toggle Switch */}
+      <div className="flex items-center gap-3">
+        <span className="text-xs uppercase tracking-wider text-[#FF3333]/60">Ambience</span>
+        <button
+          onClick={handleToggle}
+          className={`relative w-14 h-8 rounded-full transition-all duration-300 border-2 hover-sound ${
+            isPlaying
+              ? 'bg-[#FF3333] border-[#FF3333]'
+              : 'bg-[#0a0a0a] border-[#FF3333]/30'
+          }`}
+          title={isPlaying ? 'Stop Background Music' : 'Start Background Music'}
+          aria-label={isPlaying ? 'Turn off music' : 'Turn on music'}
+        >
+          {/* Toggle Knob */}
+          <div
+            className={`absolute top-1 w-6 h-6 bg-[#0a0a0a] rounded-full transition-all duration-300 border border-[#FF3333] ${
+              isPlaying ? 'translate-x-7' : 'translate-x-0'
+            }`}
+          />
+        </button>
+      </div>
 
       {/* Status Indicator */}
       {isPlaying && (

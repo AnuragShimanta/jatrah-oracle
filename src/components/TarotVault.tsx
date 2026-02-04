@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { drawTarotCards, type TarotCard } from '../utils/tarot';
 import { DemonicAudio } from '../utils/audio';
 import { useHoverSound } from '../hooks/useHoverSound';
+import { useUser } from '../context/UserContext';
 
 interface CardSlotProps {
   card: TarotCard | undefined;
@@ -142,6 +143,7 @@ function CardSlot({ card, label, index, isDrawing }: CardSlotProps) {
 
 export default function TarotVault() {
   const { handleMouseEnter } = useHoverSound();
+  const { userData } = useUser();
   const [drawnCards, setDrawnCards] = useState<TarotCard[]>([]);
   const [isDrawing, setIsDrawing] = useState(false);
 
@@ -217,7 +219,7 @@ export default function TarotVault() {
           </h3>
           <div className="space-y-4 text-[#8B0000] leading-relaxed text-sm md:text-base font-nosifer">
             <p>
-              From crimson depths comes the truth. <span className="text-[#FF3333] font-semibold italic">{drawnCards[0].name.toLowerCase()}</span> marked thy soul with eternal curse, chains of flesh binding thee to this accursed realm.
+              Hark, <span className="text-[#FF3333] font-semibold">{userData?.name}</span>, from crimson depths comes the truth. <span className="text-[#FF3333] font-semibold italic">{drawnCards[0].name.toLowerCase()}</span> marked thy soul with eternal curse, chains of flesh binding thee to this accursed realm.
             </p>
             <p>
               Now, in this blood-soaked moment, <span className="text-[#FF3333] font-semibold italic">{drawnCards[1].name.toLowerCase()}</span> consumes thy very essence—the fires burn, the void hungers, and thy damnation unfolds.
@@ -226,7 +228,7 @@ export default function TarotVault() {
               Yet upon the burning horizon, <span className="text-[#FF3333] font-semibold italic">{drawnCards[2].name.toLowerCase()}</span> stirs in shadow—thy reckoning awaits, neither mercy nor redemption, only the inevitable unraveling.
             </p>
             <p className="pt-2 text-[#8B0000]/70 italic border-t border-[#FF3333]/20 mt-4">
-              Thus the trinity weaves thy fate through eternity's darkest thread. What is revealed cannot be unseen. Thy path is sealed.
+              Thus the trinity weaves thy fate through eternity's darkest thread, <span className="text-[#FF3333]">{userData?.name}</span>. What is revealed cannot be unseen. Thy path is sealed.
             </p>
           </div>
         </div>
