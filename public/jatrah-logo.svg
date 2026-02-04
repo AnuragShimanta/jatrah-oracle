@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Background circle -->
+  <defs>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF3333;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B0000;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer circle -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#FF3333" stroke-width="2" opacity="0.5"/>
+
+  <!-- Inner glowing circle -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#glowGrad)" stroke-width="1.5" filter="url(#glow)" opacity="0.8"/>
+
+  <!-- Central orb -->
+  <circle cx="100" cy="100" r="50" fill="#1a0000" stroke="#FF3333" stroke-width="2"/>
+
+  <!-- Mystical rays -->
+  <g stroke="#FF3333" stroke-width="1.5" opacity="0.6">
+    <!-- Horizontal -->
+    <line x1="50" y1="100" x2="30" y2="100"/>
+    <line x1="150" y1="100" x2="170" y2="100"/>
+    <!-- Vertical -->
+    <line x1="100" y1="50" x2="100" y2="30"/>
+    <line x1="100" y1="150" x2="100" y2="170"/>
+    <!-- Diagonal -->
+    <line x1="65" y1="65" x2="50" y2="50"/>
+    <line x1="135" y1="135" x2="150" y2="150"/>
+    <line x1="135" y1="65" x2="150" y2="50"/>
+    <line x1="65" y1="135" x2="50" y2="150"/>
+  </g>
+
+  <!-- Tarot symbol - The Wheel (main element) -->
+  <g fill="none" stroke="#FF3333" stroke-width="2" opacity="0.8">
+    <!-- Outer wheel segments -->
+    <circle cx="100" cy="100" r="40" fill="none" stroke="#FF3333" stroke-width="1" opacity="0.4"/>
+    <!-- Wheel spokes -->
+    <line x1="100" y1="60" x2="100" y2="140"/>
+    <line x1="60" y1="100" x2="140" y2="100"/>
+    <line x1="71" y1="71" x2="129" y2="129"/>
+    <line x1="129" y1="71" x2="71" y2="129"/>
+  </g>
+
+  <!-- Central symbol - Crescent (mystical) -->
+  <path d="M 100 85 Q 115 100 100 115 Q 85 100 100 85" fill="#FF3333" opacity="0.7"/>
+
+  <!-- Glowing core -->
+  <circle cx="100" cy="100" r="8" fill="#FF3333" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Text in bottom area -->
+  <text x="100" y="175" font-family="monospace" font-size="10" fill="#FF3333" text-anchor="middle" opacity="0.7" letter-spacing="2">
+    JATRAH
+  </text>
+</svg>

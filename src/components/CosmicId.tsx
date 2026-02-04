@@ -234,12 +234,12 @@ export default function CosmicId() {
               ◇ SIMULATION MODE
             </div>
           )}
-          <h2 className="text-2xl mb-6 text-[#FF3333] tracking-wider flex items-center">
+          <h2 className="text-2xl mb-6 text-[#FF3333] tracking-wider flex items-center font-nosifer">
             <span className="text-[#FF3333] mr-3">⊗</span>
             THY DAMNATION SPEAKS
           </h2>
           <div className="max-h-96 overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-[#FF3333] scrollbar-track-[#FF3333]/10">
-            <div className="text-[#FF3333] leading-relaxed whitespace-pre-wrap text-sm md:text-base font-mono">
+            <div className="text-[#8B0000] leading-relaxed whitespace-pre-wrap text-sm md:text-base font-nosifer">
               {reading}
             </div>
           </div>

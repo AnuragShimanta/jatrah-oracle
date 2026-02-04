@@ -2,6 +2,7 @@ import { useState } from 'react';
 import CosmicId from './components/CosmicId';
 import TarotVault from './components/TarotVault';
 import { MusicToggle } from './components/MusicToggle';
+import { LoadingScreen } from './components/LoadingScreen';
 import { useHoverSound } from './hooks/useHoverSound';
 import { DemonicAudio } from './utils/audio';
 
@@ -20,7 +21,13 @@ const TABS: NavTab[] = [
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabType>('cosmic');
+  const [appLoaded, setAppLoaded] = useState(false);
   const { handleMouseEnter } = useHoverSound();
+
+  // Show loading screen until audio is initialized
+  if (!appLoaded) {
+    return <LoadingScreen onComplete={() => setAppLoaded(true)} />;
+  }
 
   return (
     <div className="min-h-screen bg-[#050505] text-white font-mono overflow-x-hidden">
@@ -76,7 +83,7 @@ function App() {
               aria-selected={activeTab === tab.id}
               aria-label={tab.label}
             >
-              <span className="hidden sm:inline mr-2 text-[#FF3333]">{tab.icon}</span>
+              <span className="mr-2 text-[#FF3333] text-sm md:text-base">{tab.icon}</span>
               <span className="text-xs md:text-sm font-semibold tracking-wider">
                 {tab.label}
               </span>

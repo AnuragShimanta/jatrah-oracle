@@ -27,20 +27,30 @@ export class ArcaneAmbience {
    */
   static async playBackgroundMusic() {
     try {
+      console.log('🎹 ArcaneAmbience.playBackgroundMusic() called');
       const ctx = await this.init();
-      if (this.isPlaying) return;
+      console.log('  - AudioContext state:', ctx.state);
+      console.log('  - Already playing:', this.isPlaying);
+
+      if (this.isPlaying) {
+        console.log('  - Synth already playing, skipping');
+        return;
+      }
 
       this.isPlaying = true;
+      console.log('  - Set isPlaying = true');
 
       // Master volume control
       this.masterGain = ctx.createGain();
       this.masterGain.gain.setValueAtTime(0.18, ctx.currentTime);
       this.masterGain.connect(ctx.destination);
+      console.log('  - Master gain connected');
 
       // Start the eerie synth pattern
       this.playEeriySynthPattern(ctx);
+      console.log('✓ Synth pattern started');
     } catch (e) {
-      console.error('Background music error:', e);
+      console.error('❌ Background music error:', e);
     }
   }
 

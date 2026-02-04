@@ -10,26 +10,8 @@ import { EXTERNAL_AUDIO_URL, AUDIO_CONFIG } from '../config/audioConfig';
 export function MusicToggle() {
   const [isPlaying, setIsPlaying] = useState(true); // Default: ON
 
-  // Initialize and start music on mount
-  useEffect(() => {
-    const initializeMusic = async () => {
-      // Initialize synth music
-      await ArcaneAmbience.init();
-      if (AUDIO_CONFIG.autoplay) {
-        await ArcaneAmbience.playBackgroundMusic();
-      }
-
-      // Initialize external audio player
-      ExternalAudioPlayer.init();
-      if (EXTERNAL_AUDIO_URL && AUDIO_CONFIG.autoplay) {
-        ExternalAudioPlayer.setSource(EXTERNAL_AUDIO_URL);
-        ExternalAudioPlayer.setVolume(AUDIO_CONFIG.externalVolume);
-        ExternalAudioPlayer.play();
-      }
-    };
-
-    initializeMusic().catch(err => console.error('Failed to initialize music:', err));
-  }, []);
+  // NO INITIALIZATION HERE - LoadingScreen handles it
+  // This component just manages the toggle state
 
   const handleToggle = async () => {
     if (isPlaying) {
@@ -39,9 +21,15 @@ export function MusicToggle() {
       setIsPlaying(false);
     } else {
       // Start both audio sources
-      await ArcaneAmbience.playBackgroundMusic();
-      ExternalAudioPlayer.play();
-      setIsPlaying(true);
+      try {
+        await ArcaneAmbience.playBackgroundMusic();
+        await ExternalAudioPlayer.play();
+        setIsPlaying(true);
+      } catch (err) {
+        console.error('Failed to start audio:', err);
+        // Still set to true - user can try again
+        setIsPlaying(true);
+      }
     }
   };
 

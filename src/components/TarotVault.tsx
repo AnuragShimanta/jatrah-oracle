@@ -103,14 +103,15 @@ function CardSlot({ card, label, index, isDrawing }: CardSlotProps) {
               <img
                 src={card.imageUrl}
                 alt={card.name}
-                className="w-full max-w-[150px] h-auto mx-auto filter drop-shadow-lg hover:drop-shadow-xl transition-all"
+                className="w-full max-w-[120px] sm:max-w-[150px] h-auto mx-auto filter drop-shadow-lg hover:drop-shadow-xl transition-all"
                 loading="lazy"
                 onError={(e) => {
+                  console.error('Card image failed to load:', card.imageUrl);
                   e.currentTarget.style.display = 'none';
                 }}
               />
             ) : (
-              <div className="text-6xl filter drop-shadow-lg">{card.symbol}</div>
+              <div className="text-4xl sm:text-6xl filter drop-shadow-lg">{card.symbol}</div>
             )}
             <div>
               <h3 className="text-lg font-bold text-[#FF3333] mb-3 uppercase tracking-wider">
@@ -210,11 +211,11 @@ export default function TarotVault() {
       {/* Interpretation Section */}
       {drawnCards.length > 0 && (
         <div className="border-2 border-[#FF3333]/30 p-7 md:p-8 bg-gradient-to-br from-[#FF3333]/5 to-transparent hover:border-[#FF3333]/50 transition-all duration-300 animate-fade-in">
-          <h3 className="text-xl font-bold mb-6 text-[#FF3333] tracking-wider flex items-center uppercase">
+          <h3 className="text-xl font-bold mb-6 text-[#FF3333] tracking-wider flex items-center uppercase font-nosifer">
             <span className="text-[#FF3333] mr-3">⊗</span>
             The Abyss Speaks
           </h3>
-          <div className="space-y-4 text-white/85 leading-relaxed text-sm md:text-base">
+          <div className="space-y-4 text-[#8B0000] leading-relaxed text-sm md:text-base font-nosifer">
             <p>
               From crimson depths comes the truth. <span className="text-[#FF3333] font-semibold italic">{drawnCards[0].name.toLowerCase()}</span> marked thy soul with eternal curse, chains of flesh binding thee to this accursed realm.
             </p>
@@ -224,7 +225,7 @@ export default function TarotVault() {
             <p>
               Yet upon the burning horizon, <span className="text-[#FF3333] font-semibold italic">{drawnCards[2].name.toLowerCase()}</span> stirs in shadow—thy reckoning awaits, neither mercy nor redemption, only the inevitable unraveling.
             </p>
-            <p className="pt-2 text-[#FF3333]/60 italic border-t border-[#FF3333]/20 mt-4">
+            <p className="pt-2 text-[#8B0000]/70 italic border-t border-[#FF3333]/20 mt-4">
               Thus the trinity weaves thy fate through eternity's darkest thread. What is revealed cannot be unseen. Thy path is sealed.
             </p>
           </div>
