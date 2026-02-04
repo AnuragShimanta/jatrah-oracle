@@ -10,7 +10,7 @@ Your oracle now features **eerie synth tarot music** with haunting high and low 
 
 ### Note Sequence (Loops Continuously)
 
-The music plays a **tarot-inspired sequence** that alternates between eerie low and high notes:
+The music plays a **tarot-inspired sequence** that alternates between eerie low and high notes: inspired by kj
 
 ```
 Low Eerie Foundation
