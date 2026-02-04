@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glow-text {
+    text-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333, 0 0 30px #FF3333;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px #FF3333, inset 0 0 15px #FF3333;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  .glow-button {
+    box-shadow: 0 0 20px #FF3333;
+    animation: breathe 2.5s ease-in-out infinite;
+  }
+
+  .card-slot {
+    border: 2px dashed #FF3333;
+    box-shadow: 0 0 10px #FF3333;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes pulse-border {
+    0%, 100% {
+      border-color: #FF3333;
+      box-shadow: 0 0 10px #FF3333;
+    }
+    50% {
+      border-color: #FF6666;
+      box-shadow: 0 0 20px #FF3333;
+    }
+  }
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+}
