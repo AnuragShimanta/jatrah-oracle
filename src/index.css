@@ -2,7 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
+@layer base {
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    @apply bg-[#050505] text-white;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glow Effects */
   .glow-text {
     text-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333, 0 0 30px #FF3333;
     animation: breathe 3s ease-in-out infinite;
@@ -14,16 +26,48 @@
   }
 
   .glow-button {
-    box-shadow: 0 0 20px #FF3333;
-    animation: breathe 2.5s ease-in-out infinite;
+    box-shadow: 0 0 20px #FF3333, inset 0 0 10px rgba(255, 51, 51, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
   }
 
+  .glow-button:hover:not(:disabled) {
+    box-shadow: 0 0 40px #FF3333, 0 0 60px rgba(255, 51, 51, 0.5), inset 0 0 15px rgba(255, 51, 51, 0.3);
+    text-shadow: 0 0 10px #FF3333;
+  }
+
+  .glow-button:active:not(:disabled) {
+    box-shadow: 0 0 50px #FF3333, 0 0 80px rgba(255, 51, 51, 0.6), inset 0 0 20px rgba(255, 51, 51, 0.4);
+    transform: scale(0.99);
+  }
+
+  /* Card Slot Animation */
   .card-slot {
     border: 2px dashed #FF3333;
     box-shadow: 0 0 10px #FF3333;
     animation: pulse-border 2s ease-in-out infinite;
+    position: relative;
   }
 
+  /* Input Styles */
+  input[type="text"],
+  input[type="date"],
+  input[type="time"],
+  input[type="password"] {
+    @apply transition-all duration-300;
+  }
+
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  input[type="password"]:focus {
+    @apply shadow-lg;
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.3), inset 0 0 8px rgba(255, 51, 51, 0.1);
+  }
+}
+
+@layer utilities {
+  /* Animations */
   @keyframes breathe {
     0%, 100% {
       opacity: 1;
@@ -43,8 +87,401 @@
       box-shadow: 0 0 20px #FF3333;
     }
   }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes glow-flicker {
+    0%, 100% {
+      text-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333;
+    }
+    50% {
+      text-shadow: 0 0 5px #FF3333, 0 0 10px #FF3333;
+    }
+  }
+
+  @keyframes scale-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes pulse-error {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(255, 51, 51, 0.1);
+    }
+  }
+
+  /* Animation Utility Classes */
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.5s ease-out;
+  }
+
+  .animate-glow-flicker {
+    animation: glow-flicker 2s ease-in-out infinite;
+  }
+
+  .animate-scale-pulse {
+    animation: scale-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-error {
+    animation: pulse-error 1.5s ease-in-out infinite;
+  }
+
+  /* Responsive Typography */
+  .text-responsive {
+    @apply text-sm md:text-base lg:text-lg;
+  }
+
+  /* Glassmorphism Effect */
+  .glass {
+    background: rgba(5, 5, 5, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 51, 51, 0.1);
+  }
+
+  /* Border Gradient */
+  .border-gradient {
+    position: relative;
+    background: linear-gradient(#050505, #050505) padding-box,
+                linear-gradient(45deg, #FF3333, #FF6666) border-box;
+  }
+
+  /* Hover Effects */
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    text-shadow: 0 0 15px #FF3333, 0 0 30px #FF3333;
+  }
+
+  /* Selection Styling */
+  .selection-red {
+    @apply selection:bg-[#FF3333] selection:text-black;
+  }
+
+  /* Demonic Neon Text Glow */
+  .neon-text {
+    text-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333, 0 0 30px rgba(255, 51, 51, 0.5);
+    animation: neon-flicker 0.15s infinite;
+  }
+
+  /* Sound Effect Classes */
+  .hover-sound {
+    position: relative;
+  }
+
+  .hover-sound::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Demonic Pulse */
+  .demonic-pulse {
+    animation: demonic-pulse 2s ease-in-out infinite;
+  }
+
+  /* Blood Drip Animation */
+  .blood-drip {
+    animation: blood-drip 3s ease-in-out infinite;
+  }
+
+  /* Intense Red Neon Glow for important elements */
+  .red-neon-intense {
+    box-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333, 0 0 40px rgba(255, 51, 51, 0.8), 0 0 60px rgba(255, 51, 51, 0.5);
+    text-shadow: 0 0 15px #FF3333;
+  }
+
+  /* Corrupted Text */
+  .corrupted-text {
+    animation: corrupted-flicker 0.1s infinite;
+    font-weight: bold;
+  }
 }
 
-body {
-  font-family: 'Courier New', Courier, monospace;
+@layer utilities {
+  /* Additional Demonic Animations */
+  @keyframes neon-flicker {
+    0%, 100% {
+      text-shadow: 0 0 10px #FF3333, 0 0 20px #FF3333, 0 0 30px #FF3333;
+      opacity: 1;
+    }
+    50% {
+      text-shadow: 0 0 5px #FF3333, 0 0 10px #FF3333;
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes demonic-pulse {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 20px #FF3333;
+    }
+    50% {
+      opacity: 0.9;
+      box-shadow: 0 0 40px #FF3333, 0 0 60px rgba(255, 51, 51, 0.6);
+    }
+  }
+
+  @keyframes blood-drip {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes corrupted-flicker {
+    0% {
+      text-shadow: 0 0 10px #FF3333;
+      letter-spacing: 0;
+    }
+    50% {
+      text-shadow: 0 0 20px #FF3333, 0 0 10px #FF0000;
+      letter-spacing: 2px;
+    }
+    100% {
+      text-shadow: 0 0 10px #FF3333;
+      letter-spacing: 0;
+    }
+  }
+
+  @keyframes card-manifest {
+    0% {
+      opacity: 0;
+      transform: scale(0.8) rotate(-5deg);
+      filter: blur(20px);
+    }
+    50% {
+      filter: blur(5px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Utility Classes */
+  .animate-neon-flicker {
+    animation: neon-flicker 0.15s infinite;
+  }
+
+  .animate-demonic-pulse {
+    animation: demonic-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-blood-drip {
+    animation: blood-drip 3s ease-in-out infinite;
+  }
+
+  .animate-corrupted {
+    animation: corrupted-flicker 0.1s infinite;
+  }
+
+  .animate-card-manifest {
+    animation: card-manifest 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Red Neon Borders */
+  .border-neon-red {
+    border-color: #FF3333;
+    box-shadow: 0 0 10px #FF3333, inset 0 0 10px rgba(255, 51, 51, 0.2);
+  }
+
+  .border-neon-red:hover {
+    box-shadow: 0 0 20px #FF3333, 0 0 30px rgba(255, 51, 51, 0.4), inset 0 0 15px rgba(255, 51, 51, 0.3);
+  }
+
+  /* Upside Down Atmosphere */
+  @keyframes dust-float {
+    0%, 100% {
+      opacity: 0.3;
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      opacity: 0.6;
+      transform: translateY(-30px) translateX(20px);
+    }
+  }
+
+  @keyframes dust-float-alt {
+    0%, 100% {
+      opacity: 0.2;
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      opacity: 0.5;
+      transform: translateY(-40px) translateX(-25px);
+    }
+  }
+
+  @keyframes thunder-flash {
+    0%, 100% {
+      opacity: 0;
+    }
+    2% {
+      opacity: 0.8;
+    }
+    4% {
+      opacity: 0;
+    }
+    8% {
+      opacity: 0.6;
+    }
+    10% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes distant-thunder-flash {
+    0%, 100% {
+      opacity: 0;
+      background-color: transparent;
+    }
+    15% {
+      opacity: 0.15;
+      background-color: rgba(255, 200, 100, 0.1);
+    }
+    20% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.1;
+      background-color: rgba(255, 200, 100, 0.08);
+    }
+    30% {
+      opacity: 0;
+    }
+  }
+
+  .upside-down-dust {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, rgba(200, 150, 100, 0.8) 0%, rgba(150, 100, 50, 0.4) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(200, 150, 100, 0.5);
+  }
+
+  .upside-down-dust:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation: dust-float 8s ease-in-out infinite;
+  }
+
+  .upside-down-dust:nth-child(2) {
+    left: 30%;
+    top: 40%;
+    animation: dust-float-alt 10s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .upside-down-dust:nth-child(3) {
+    left: 60%;
+    top: 30%;
+    animation: dust-float 12s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  .upside-down-dust:nth-child(4) {
+    left: 80%;
+    top: 50%;
+    animation: dust-float-alt 9s ease-in-out infinite;
+    animation-delay: 3s;
+  }
+
+  .upside-down-dust:nth-child(5) {
+    left: 20%;
+    top: 70%;
+    animation: dust-float 11s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+
+  .thunder-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    animation: distant-thunder-flash 12s ease-in-out infinite;
+  }
+
+  .thunder-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 80% 10%, rgba(255, 255, 150, 0.4) 0%, transparent 40%);
+    opacity: 0;
+    animation: thunder-flash 6s ease-in-out infinite;
+  }
 }
